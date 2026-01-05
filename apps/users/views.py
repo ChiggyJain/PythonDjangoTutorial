@@ -20,7 +20,7 @@ from rest_framework.mixins import (
 )
 from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
-
+from rest_framework.permissions import AllowAny
 
 
 """
@@ -60,6 +60,9 @@ def health_check(request):
 
 class Health1CheckAPIView(APIView):
 
+    # end user can access this url without authentication
+    permission_classes = [AllowAny]
+
     """
     DRF-based health check endpoint
     """
@@ -77,6 +80,9 @@ class Health1CheckAPIView(APIView):
 
 class Health2CheckAPIView(APIView):
 
+    # end user can access this url without authentication
+    permission_classes = [AllowAny]
+
     # handling http-post-method
     def post(self, request):
         return Response({
@@ -90,6 +96,9 @@ class Health2CheckAPIView(APIView):
 
 class Health3CheckAPIView(APIView):
 
+    # end user can access this url without authentication
+    permission_classes = [AllowAny]
+    
     # handling http-post-method
     def post(self, request):
         
